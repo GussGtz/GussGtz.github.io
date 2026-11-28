@@ -1913,6 +1913,47 @@
       .ed-frame { width: min(100%, 320px); }
     }
   </style>
+
+  <style>
+    /* =============================================================
+       SCROLL REVEAL — todo lo que está después del carrusel aparece
+       elemento por elemento al hacer scroll (solo si JS está activo)
+    ============================================================= */
+    .sr-on .ed-main, .sr-on .ed-stagger, .sr-on .ed-process, .sr-on .ed-two, .sr-on .ed-facts { perspective: 1400px; }
+    .sr-on [data-sr]:not(.sr-in) { opacity: 0; }
+    .sr-on [data-sr].sr-in { animation-duration: .95s; animation-timing-function: cubic-bezier(.16,.84,.24,1); animation-fill-mode: both; animation-delay: var(--sr-d, 0ms); }
+    .sr-on [data-sr="up"].sr-in     { animation-name: sr-up; }
+    .sr-on [data-sr="kicker"].sr-in { animation-name: sr-kicker; animation-duration: 1.1s; }
+    .sr-on [data-sr="pop"].sr-in    { animation-name: sr-pop; animation-duration: .8s; animation-timing-function: cubic-bezier(.34,1.56,.64,1); }
+    .sr-on [data-sr="tilt"].sr-in   { animation-name: sr-tilt; animation-duration: 1.1s; transform-origin: 50% 100%; }
+    .sr-on [data-sr="left"].sr-in   { animation-name: sr-left; }
+    .sr-on [data-sr="right"].sr-in  { animation-name: sr-right; }
+    .sr-on [data-sr="wipe"].sr-in   { animation-name: sr-wipe; animation-duration: 1.3s; animation-timing-function: cubic-bezier(.77,0,.18,1); }
+    .sr-on [data-sr="wipe-r"].sr-in { animation-name: sr-wipe-r; animation-duration: 1.3s; animation-timing-function: cubic-bezier(.77,0,.18,1); }
+    .sr-on [data-sr^="wipe"] img { scale: 1.22; transition: scale 1.6s cubic-bezier(.16,.84,.24,1) calc(var(--sr-d, 0ms) + 150ms); }
+    .sr-on [data-sr^="wipe"].sr-in img { scale: 1; }
+    /* Listas: cada elemento entra en cascada */
+    .sr-on [data-sr="list"] { opacity: 1 !important; }
+    .sr-on [data-sr="list"] > * { opacity: 0; }
+    .sr-on [data-sr="list"].sr-in > * { animation: sr-item .7s cubic-bezier(.16,.84,.24,1) both; animation-delay: calc(var(--sr-d, 0ms) + var(--i, 0) * 70ms); }
+    /* Al terminar, se libera la animación para no interferir con los hover */
+    .sr-on [data-sr].sr-done { animation: none !important; opacity: 1; }
+    .sr-on [data-sr="list"].sr-done > * { animation: none !important; opacity: 1; }
+
+    @keyframes sr-up     { from { opacity: 0; translate: 0 46px; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+    @keyframes sr-kicker { from { opacity: 0; translate: -28px 0; letter-spacing: .55em; } to { opacity: 1; translate: 0 0; } }
+    @keyframes sr-pop    { from { opacity: 0; scale: .4; rotate: -8deg; } 60% { opacity: 1; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+    @keyframes sr-tilt   { from { opacity: 0; translate: 0 70px; rotate: x 28deg; filter: blur(4px); } to { opacity: 1; translate: 0 0; rotate: x 0deg; filter: blur(0); } }
+    @keyframes sr-left   { from { opacity: 0; translate: -80px 0; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+    @keyframes sr-right  { from { opacity: 0; translate: 80px 0; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+    @keyframes sr-wipe   { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+    @keyframes sr-wipe-r { from { opacity: 1; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+    @keyframes sr-item   { from { opacity: 0; translate: 0 22px; scale: .92; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sr-on [data-sr], .sr-on [data-sr] > *, .sr-on [data-sr] img { opacity: 1 !important; animation: none !important; scale: 1 !important; }
+    }
+  </style>
 </head>
 <body class="light">
 <div id="page-wrap">
@@ -2132,18 +2173,18 @@
   <div class="ed-wrap">
     <div class="ed-grid ed-line-top">
       <div class="ed-aside">
-        <a href="./assets/cv-gustavo-gutierrez.pdf" download class="ed-pill" data-aos="fade-up"><span data-i18n="contact.quick.cv">Descargar CV</span><i class="bi bi-arrow-up-right"></i></a>
+        <a href="./assets/cv-gustavo-gutierrez.pdf" download class="ed-pill"><span data-i18n="contact.quick.cv">Descargar CV</span><i class="bi bi-arrow-up-right"></i></a>
       </div>
       <div class="ed-main">
-        <p class="ed-kicker" data-aos="fade-up" data-i18n="about.label">Sobre Mí</p>
-        <p class="ed-lead" data-aos="fade-up" data-aos-delay="60" data-i18n-html="about.p1">
+        <p class="ed-kicker" data-i18n="about.label">Sobre Mí</p>
+        <p class="ed-lead" data-i18n-html="about.p1">
           Mi trabajo empieza con una pregunta: <strong>¿qué frena hoy a tu negocio?</strong> A partir de ahí diseño la herramienta digital que lo resuelve.
         </p>
-        <p class="ed-lead ed-lead--soft" data-aos="fade-up" data-aos-delay="120" data-i18n="about.p2">
+        <p class="ed-lead ed-lead--soft" data-i18n="about.p2">
           Trabajo con Vue, Node.js, NestJS y PostgreSQL y me hago cargo del ciclo completo: análisis, arquitectura, desarrollo, despliegue y soporte.
         </p>
 
-        <div class="ed-facts" data-aos="fade-up" data-aos-delay="160">
+        <div class="ed-facts">
           <div class="ed-fact">
             <p class="ed-kicker" data-i18n="contact.info.title">Información de Contacto</p>
             <ul class="ed-plain">
@@ -2180,17 +2221,17 @@
 ============================================================ -->
 <section id="services" class="ed-sec">
   <div class="ed-wrap">
-    <h2 class="ed-title" data-aos="fade-up" data-i18n="services.title">¿Cómo puedo ayudarte?</h2>
+    <h2 class="ed-title" data-i18n="services.title">¿Cómo puedo ayudarte?</h2>
     <div class="ed-grid ed-line-top">
       <div class="ed-aside">
-        <a href="#contact" class="ed-pill" data-aos="fade-up"><span data-i18n="s.quote">Obtener Cotización</span><i class="bi bi-arrow-up-right"></i></a>
+        <a href="#contact" class="ed-pill"><span data-i18n="s.quote">Obtener Cotización</span><i class="bi bi-arrow-up-right"></i></a>
       </div>
       <div class="ed-main">
-        <p class="ed-kicker" data-aos="fade-up" data-i18n="services.label">Servicios</p>
-        <p class="ed-lead" data-aos="fade-up" data-aos-delay="60" data-i18n="services.subtitle">Elige lo que tu equipo necesita hoy; cada servicio se adapta al tamaño y al ritmo de tu operación.</p>
+        <p class="ed-kicker" data-i18n="services.label">Servicios</p>
+        <p class="ed-lead" data-i18n="services.subtitle">Elige lo que tu equipo necesita hoy; cada servicio se adapta al tamaño y al ritmo de tu operación.</p>
 
         <div class="ed-stagger">
-          <a href="#contact" class="ed-item" data-aos="fade-up">
+          <a href="#contact" class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="s1.title">Desarrollo Web</h3><i class="bi bi-arrow-up-right ed-arrow"></i></div>
             <p class="ed-item-sub" data-i18n="s1.sub">Frontend, Backend y todo lo demás</p>
             <ul class="ed-dots">
@@ -2200,7 +2241,7 @@
               <li data-i18n="s1.li4">Deploy en la nube, front + back incluido</li>
             </ul>
           </a>
-          <a href="#contact" class="ed-item" data-aos="fade-up" data-aos-delay="80">
+          <a href="#contact" class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="s3.title">Gestión de Datos</h3><i class="bi bi-arrow-up-right ed-arrow"></i></div>
             <p class="ed-item-sub" data-i18n="s3.sub">Bases de datos optimizadas</p>
             <ul class="ed-dots">
@@ -2210,7 +2251,7 @@
               <li data-i18n="s3.li4">Modelado y normalización de datos</li>
             </ul>
           </a>
-          <a href="#contact" class="ed-item" data-aos="fade-up">
+          <a href="#contact" class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="s4.title">Integración de APIs</h3><i class="bi bi-arrow-up-right ed-arrow"></i></div>
             <p class="ed-item-sub" data-i18n="s4.sub">Conecta servicios y automatiza</p>
             <ul class="ed-dots">
@@ -2220,7 +2261,7 @@
               <li data-i18n="s4.li4">Servicios de terceros y OAuth</li>
             </ul>
           </a>
-          <a href="#contact" class="ed-item" data-aos="fade-up" data-aos-delay="80">
+          <a href="#contact" class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="s5.title">Apps Móviles</h3><i class="bi bi-arrow-up-right ed-arrow"></i></div>
             <p class="ed-item-sub" data-i18n="s5.sub">Android, iOS y PWA desde un solo código</p>
             <ul class="ed-dots">
@@ -2230,7 +2271,7 @@
               <li data-i18n="s5.li4">Conectadas a tu sistema en tiempo real</li>
             </ul>
           </a>
-          <a href="#contact" class="ed-item" data-aos="fade-up">
+          <a href="#contact" class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="s6.title">Marketing Digital</h3><i class="bi bi-arrow-up-right ed-arrow"></i></div>
             <p class="ed-item-sub" data-i18n="s6.sub">Visibilidad y posicionamiento</p>
             <ul class="ed-dots">
@@ -2252,14 +2293,14 @@
 ============================================================ -->
 <section id="experience" class="ed-sec">
   <div class="ed-wrap">
-    <h2 class="ed-title" data-aos="fade-up" data-i18n="exp.title">Trayectoria</h2>
+    <h2 class="ed-title" data-i18n="exp.title">Trayectoria</h2>
     <div class="ed-grid ed-line-top">
       <div class="ed-aside">
-        <a href="https://www.linkedin.com/in/gustavogutierrezcanul/" target="_blank" rel="noopener" class="ed-pill" data-aos="fade-up"><span data-i18n="contact.quick.li">Ver LinkedIn</span><i class="bi bi-arrow-up-right"></i></a>
+        <a href="https://www.linkedin.com/in/gustavogutierrezcanul/" target="_blank" rel="noopener" class="ed-pill"><span data-i18n="contact.quick.li">Ver LinkedIn</span><i class="bi bi-arrow-up-right"></i></a>
       </div>
       <div class="ed-main ed-main--flush">
 
-        <article class="ed-exp" data-aos="fade-up">
+        <article class="ed-exp">
           <div class="ed-exp-when"><span class="ed-chip ed-chip--sky" data-i18n="exp0.period">Sep 2026 – Actualidad</span></div>
           <div class="ed-exp-body">
             <h3 data-i18n="exp0.role">CTO · Director de Tecnología</h3>
@@ -2269,7 +2310,7 @@
           </div>
         </article>
 
-        <article class="ed-exp" data-aos="fade-up">
+        <article class="ed-exp">
           <div class="ed-exp-when"><span class="ed-chip" data-i18n="exp5.period">Ene – Ago 2026</span></div>
           <div class="ed-exp-body">
             <h3 data-i18n="exp5.role">Desarrollador Full Stack</h3>
@@ -2279,7 +2320,7 @@
           </div>
         </article>
 
-        <article class="ed-exp" data-aos="fade-up">
+        <article class="ed-exp">
           <div class="ed-exp-when"><span class="ed-chip" data-i18n="exp1.period">Sep 2024 – Dic 2025</span></div>
           <div class="ed-exp-body">
             <h3 data-i18n="exp1.role">Desarrollador Full Stack</h3>
@@ -2302,7 +2343,7 @@
 <section id="certifications" class="ed-sec ed-dark">
   <div class="ed-wrap">
     <div class="ed-dark-head">
-      <h2 class="ed-title ed-title--light" data-aos="fade-up" data-i18n="certs.title">Credenciales Oficiales</h2>
+      <h2 class="ed-title ed-title--light" data-i18n="certs.title">Credenciales Oficiales</h2>
       <div class="ed-navbox">
         <button type="button" class="ed-navbtn" id="certPrev" aria-label="Anterior"><i class="bi bi-arrow-down-left"></i></button>
         <button type="button" class="ed-navbtn" id="certNext" aria-label="Siguiente"><i class="bi bi-arrow-up-right"></i></button>
@@ -2366,8 +2407,8 @@
 ============================================================ -->
 <section id="skills" class="ed-sec">
   <div class="ed-wrap">
-    <h2 class="ed-title" data-aos="fade-up" data-i18n="skills.title">Stack Técnico</h2>
-    <div class="ed-process ed-line-top" data-aos="fade-up" data-aos-delay="60">
+    <h2 class="ed-title" data-i18n="skills.title">Stack Técnico</h2>
+    <div class="ed-process ed-line-top">
       <div class="ed-proc-col ed-proc-intro">
         <i class="bi bi-arrow-down ed-bounce"></i>
         <p data-i18n="skills.subtitle">Las herramientas con las que construyo cada proyecto, de la base de datos a la interfaz.</p>
@@ -2423,16 +2464,16 @@
 ============================================================ -->
 <section id="softskills" class="ed-sec">
   <div class="ed-wrap">
-    <h2 class="ed-title" data-aos="fade-up" data-i18n="ss.title">Liderazgo &amp; Soft Skills</h2>
+    <h2 class="ed-title" data-i18n="ss.title">Liderazgo &amp; Soft Skills</h2>
     <div class="ed-grid ed-line-top">
       <div class="ed-aside">
-        <a href="#projects" class="ed-pill" data-aos="fade-up"><span data-i18n="hero.panel2.link">Ver portafolio</span><i class="bi bi-arrow-up-right"></i></a>
+        <a href="#projects" class="ed-pill"><span data-i18n="hero.panel2.link">Ver portafolio</span><i class="bi bi-arrow-up-right"></i></a>
       </div>
       <div class="ed-main">
-        <p class="ed-kicker" data-aos="fade-up" data-i18n="ss.label">Habilidades Blandas</p>
-        <p class="ed-lead" data-aos="fade-up" data-aos-delay="60" data-i18n="ss.subtitle">Lo que no aparece en el código: cómo comunico, decido y trabajo con otras personas.</p>
+        <p class="ed-kicker" data-i18n="ss.label">Habilidades Blandas</p>
+        <p class="ed-lead" data-i18n="ss.subtitle">Lo que no aparece en el código: cómo comunico, decido y trabajo con otras personas.</p>
 
-        <ul class="ed-softlist" data-aos="fade-up" data-aos-delay="100">
+        <ul class="ed-softlist">
           <li data-i18n="ss.sk1">Liderazgo</li>
           <li data-i18n="ss.sk2">Comunicación efectiva</li>
           <li data-i18n="ss.sk3">Trabajo en equipo</li>
@@ -2445,7 +2486,7 @@
         </ul>
 
         <div class="ed-two">
-          <div data-aos="fade-up">
+          <div>
             <p class="ed-kicker" data-i18n="ss.traits.title">Estilo de liderazgo</p>
             <ul class="ed-dots">
               <li data-i18n="ss.t1">Dice NO a requerimientos mal planteados</li>
@@ -2454,7 +2495,7 @@
               <li data-i18n="ss.t4">Aprende constantemente y comparte conocimiento</li>
             </ul>
           </div>
-          <div data-aos="fade-up" data-aos-delay="80">
+          <div>
             <p class="ed-kicker" data-i18n="ss.ach.sub">Universidad Tecnológica de Cancún · 1 cuatrimestre</p>
             <h3 class="ed-h3" data-i18n="ss.ach.title">Expo Universitaria · Unity &amp; Videojuegos</h3>
             <p class="ed-small" data-i18n="ss.ach.desc">Lideré la planificación, organización y ejecución de una exposición universitaria de videojuegos con Unity, gestionando todas las fases: logística del evento, coordinación de equipos multidisciplinarios, vinculación con patrocinadores y diseño de dinámicas interactivas. Audiencia: estudiantes, docentes, directivos (rectoría) y público general.</p>
@@ -2477,16 +2518,16 @@
 ============================================================ -->
 <section id="projects" class="ed-sec">
   <div class="ed-wrap">
-    <h2 class="ed-title" data-aos="fade-up" data-i18n="proj.title">Trabajo Destacado</h2>
+    <h2 class="ed-title" data-i18n="proj.title">Trabajo Destacado</h2>
     <div class="ed-grid ed-line-top">
       <div class="ed-aside">
-        <a href="https://github.com/GussGtz" target="_blank" rel="noopener" class="ed-pill" data-aos="fade-up"><span data-i18n="ed.proj.btn">Ver GitHub</span><i class="bi bi-arrow-up-right"></i></a>
+        <a href="https://github.com/GussGtz" target="_blank" rel="noopener" class="ed-pill"><span data-i18n="ed.proj.btn">Ver GitHub</span><i class="bi bi-arrow-up-right"></i></a>
       </div>
       <div class="ed-main ed-main--flush">
-        <p class="ed-kicker ed-proj-intro" data-aos="fade-up" data-i18n="proj.subtitle">Sistemas en uso por empresas e instituciones, desde el diseño de la base de datos hasta la última pantalla.</p>
+        <p class="ed-kicker ed-proj-intro" data-i18n="proj.subtitle">Sistemas en uso por empresas e instituciones, desde el diseño de la base de datos hasta la última pantalla.</p>
 
         <!-- 1 -->
-        <article class="ed-proj" data-aos="fade-up">
+        <article class="ed-proj">
           <div class="ed-proj-text">
             <div class="ed-item-head"><h3 data-i18n="p3.title">Sistema de Gestión Operativa · Glass Caribe</h3><a href="https://sigep-gc.onrender.com" target="_blank" rel="noopener" aria-label="Ver demo"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
             <p class="ed-small" data-i18n="p3.desc">Digitalizó el 100% del flujo de pedidos de Glass Caribe — cero hojas de cálculo, cero correos de seguimiento. Dashboard en tiempo real, exportación XLSX en segundos y 2 roles de acceso diferenciados.</p>
@@ -2498,7 +2539,7 @@
         </article>
 
         <!-- 2 -->
-        <article class="ed-proj ed-proj--rev" data-aos="fade-up">
+        <article class="ed-proj ed-proj--rev">
           <div class="ed-proj-text">
             <div class="ed-item-head"><h3 data-i18n="p4.title">App de Entregas en Tiempo Real · Android</h3><a href="https://github.com/GussGtz/sigep-gc/releases/tag/v1.0.0" target="_blank" rel="noopener" aria-label="Descargar APK"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
             <p class="ed-small" data-i18n="p4.desc">Eliminó las llamadas de seguimiento: GPS en background muestra la ubicación exacta de cada conductor en tiempo real. Push nativo, sin drenar batería y APK lista para instalar en cualquier Android.</p>
@@ -2510,7 +2551,7 @@
         </article>
 
         <!-- 3 -->
-        <article class="ed-proj" data-aos="fade-up">
+        <article class="ed-proj">
           <div class="ed-proj-text">
             <div class="ed-item-head"><h3 data-i18n="p9.title">Transfer-Cancun · Reservas de Transporte</h3><a href="https://transfer-cancun.com" target="_blank" rel="noopener" aria-label="Ver sitio"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
             <p class="ed-small" data-i18n-html="p9.desc">Sitio de reservas en 4 idiomas con un panel de administración a la medida: vehículos, tarifas por zona, hoteles, tours y el contenido del sitio, todo sin tocar código. Desarrollado en <a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a>.</p>
@@ -2522,7 +2563,7 @@
         </article>
 
         <!-- 4 -->
-        <article class="ed-proj ed-proj--rev" data-aos="fade-up">
+        <article class="ed-proj ed-proj--rev">
           <div class="ed-proj-text">
             <div class="ed-item-head"><h3 data-i18n="p7.title">ApelacionesQR · Sistema Judicial</h3><i class="bi bi-arrow-up-right ed-arrow"></i></div>
             <p class="ed-small" data-i18n="p7.desc">Sistema de gestión de apelaciones para el Tribunal Superior de Justicia de Quintana Roo. Control de expedientes, roles diferenciados (admin, capturista, consulta), reportes con gráficas e importación desde Excel.</p>
@@ -2534,7 +2575,7 @@
         </article>
 
         <!-- 5 -->
-        <article class="ed-proj" data-aos="fade-up">
+        <article class="ed-proj">
           <div class="ed-proj-text">
             <div class="ed-item-head"><h3 data-i18n="p5.title">Etaria · RPG 2D de Plataformas</h3><a href="https://max-lara.itch.io/etaria" target="_blank" rel="noopener" aria-label="Ver en itch.io"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
             <p class="ed-small" data-i18n="p5.desc">De la idea a la expo pública en 3 meses. Lideré un equipo de 5 personas — 3 niveles completos, 3 bosses únicos con IA, corriendo estable en hardware sin GPU dedicada el día del evento.</p>
@@ -2556,8 +2597,8 @@
 ============================================================ -->
 <section id="gamedev" class="ed-sec">
   <div class="ed-wrap">
-    <h2 class="ed-title" data-aos="fade-up" data-i18n="gd.title">Conocimiento en Desarrollo de Videojuegos</h2>
-    <p class="ed-lead" data-aos="fade-up" data-aos-delay="60" data-i18n="gd.sub">Experiencia desde cero · Unity · C# · Ciclo completo de producción</p>
+    <h2 class="ed-title" data-i18n="gd.title">Conocimiento en Desarrollo de Videojuegos</h2>
+    <p class="ed-lead" data-i18n="gd.sub">Experiencia desde cero · Unity · C# · Ciclo completo de producción</p>
     <div class="ed-gd">
       <div class="ed-shapes" aria-hidden="true">
         <span class="shp shp-diamond"></span>
@@ -2572,13 +2613,13 @@
         <span class="shp shp-star shp-orange"></span>
       </div>
       <ol class="ed-phases">
-        <li data-aos="fade-up"><span data-i18n="gd.p1.num">Fase 1</span><strong data-i18n="gd.p1.title">Idea &amp; Conceptualización</strong><p data-i18n="gd.p1.desc">Definir tipo de juego, plataforma, público objetivo e inspiraciones.</p></li>
-        <li data-aos="fade-up"><span data-i18n="gd.p2.num">Fase 2</span><strong data-i18n="gd.p2.title">Game Design (GDD)</strong><p data-i18n="gd.p2.desc">Mecánicas, historia, personajes, niveles y sistema de progreso documentados.</p></li>
-        <li data-aos="fade-up"><span data-i18n="gd.p3.num">Fase 3</span><strong data-i18n="gd.p3.title">Preproducción</strong><p data-i18n="gd.p3.desc">Elección del motor (Unity), lenguaje (C#), herramientas y prototipos iniciales.</p></li>
-        <li data-aos="fade-up"><span data-i18n="gd.p4.num">Fase 4</span><strong data-i18n="gd.p4.title">Producción</strong><p data-i18n="gd.p4.desc">Programación, arte, animaciones y audio. La etapa más larga del ciclo.</p></li>
-        <li data-aos="fade-up"><span data-i18n="gd.p5.num">Fase 5</span><strong data-i18n="gd.p5.title">Testing</strong><p data-i18n="gd.p5.desc">QA interno, detección de bugs, rendimiento y beta testing con usuarios reales.</p></li>
-        <li data-aos="fade-up"><span data-i18n="gd.p6.num">Fase 6</span><strong data-i18n="gd.p6.title">Lanzamiento</strong><p data-i18n="gd.p6.desc">Publicación en tiendas (Steam, Play Store), marketing y tráiler.</p></li>
-        <li data-aos="fade-up"><span data-i18n="gd.p7.num">Fase 7</span><strong data-i18n="gd.p7.title">Post-lanzamiento</strong><p data-i18n="gd.p7.desc">Actualizaciones, corrección de bugs, DLC y feedback continuo de usuarios.</p></li>
+        <li><span data-i18n="gd.p1.num">Fase 1</span><strong data-i18n="gd.p1.title">Idea &amp; Conceptualización</strong><p data-i18n="gd.p1.desc">Definir tipo de juego, plataforma, público objetivo e inspiraciones.</p></li>
+        <li><span data-i18n="gd.p2.num">Fase 2</span><strong data-i18n="gd.p2.title">Game Design (GDD)</strong><p data-i18n="gd.p2.desc">Mecánicas, historia, personajes, niveles y sistema de progreso documentados.</p></li>
+        <li><span data-i18n="gd.p3.num">Fase 3</span><strong data-i18n="gd.p3.title">Preproducción</strong><p data-i18n="gd.p3.desc">Elección del motor (Unity), lenguaje (C#), herramientas y prototipos iniciales.</p></li>
+        <li><span data-i18n="gd.p4.num">Fase 4</span><strong data-i18n="gd.p4.title">Producción</strong><p data-i18n="gd.p4.desc">Programación, arte, animaciones y audio. La etapa más larga del ciclo.</p></li>
+        <li><span data-i18n="gd.p5.num">Fase 5</span><strong data-i18n="gd.p5.title">Testing</strong><p data-i18n="gd.p5.desc">QA interno, detección de bugs, rendimiento y beta testing con usuarios reales.</p></li>
+        <li><span data-i18n="gd.p6.num">Fase 6</span><strong data-i18n="gd.p6.title">Lanzamiento</strong><p data-i18n="gd.p6.desc">Publicación en tiendas (Steam, Play Store), marketing y tráiler.</p></li>
+        <li><span data-i18n="gd.p7.num">Fase 7</span><strong data-i18n="gd.p7.title">Post-lanzamiento</strong><p data-i18n="gd.p7.desc">Actualizaciones, corrección de bugs, DLC y feedback continuo de usuarios.</p></li>
       </ol>
     </div>
   </div>
@@ -2590,27 +2631,27 @@
 ============================================================ -->
 <section id="challenges" class="ed-sec">
   <div class="ed-wrap">
-    <h2 class="ed-title" data-aos="fade-up" data-i18n="ch.title">Retos Técnicos Resueltos</h2>
+    <h2 class="ed-title" data-i18n="ch.title">Retos Técnicos Resueltos</h2>
     <div class="ed-grid ed-line-top">
       <div class="ed-aside">
-        <a href="https://github.com/GussGtz" target="_blank" rel="noopener" class="ed-pill" data-aos="fade-up"><span data-i18n="ch.label">Ingeniería</span><i class="bi bi-arrow-up-right"></i></a>
+        <a href="https://github.com/GussGtz" target="_blank" rel="noopener" class="ed-pill"><span data-i18n="ch.label">Ingeniería</span><i class="bi bi-arrow-up-right"></i></a>
       </div>
       <div class="ed-main">
-        <p class="ed-lead" data-aos="fade-up" data-i18n="ch.subtitle">Obstáculos técnicos concretos y la forma en que los resolví.</p>
+        <p class="ed-lead" data-i18n="ch.subtitle">Obstáculos técnicos concretos y la forma en que los resolví.</p>
         <div class="ed-stagger">
-          <div class="ed-item" data-aos="fade-up">
+          <div class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="ch1.title">Sincronización en Tiempo Real</h3><i class="bi bi-lightning-charge ed-arrow"></i></div>
             <p class="ed-small" data-i18n="ch1.desc">Eliminé la recarga manual del dashboard: pedidos y KPIs actualizados en vivo para todos los usuarios simultáneos, sin latencia perceptible.</p>
           </div>
-          <div class="ed-item" data-aos="fade-up" data-aos-delay="80">
+          <div class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="ch2.title">GPS en Segundo Plano (Android)</h3><i class="bi bi-geo-alt ed-arrow"></i></div>
             <p class="ed-small" data-i18n="ch2.desc">Resolví el tracking de ubicación en background con Capacitor 8, gestionando restricciones de batería y permisos de Android para el seguimiento continuo de entregas.</p>
           </div>
-          <div class="ed-item" data-aos="fade-up">
+          <div class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="ch3.title">Optimización de Rendimiento en Unity</h3><i class="bi bi-controller ed-arrow"></i></div>
             <p class="ed-small" data-i18n="ch3.desc">Logré framerate estable en hardware sin GPU dedicada (Intel HD 3000), haciendo Etaria jugable para todos los equipos de la expo sin sacrificar efectos visuales.</p>
           </div>
-          <div class="ed-item" data-aos="fade-up" data-aos-delay="80">
+          <div class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="ch4.title">Autenticación JWT con Roles</h3><i class="bi bi-shield-lock ed-arrow"></i></div>
             <p class="ed-small" data-i18n="ch4.desc">Cerré cualquier acceso no autorizado desde el primer deploy: roles admin/colaborador con permisos granulares por departamento, protegiendo rutas y datos sensibles en producción.</p>
           </div>
@@ -2627,9 +2668,9 @@
 <section id="contact" class="ed-sec ed-contact">
   <div class="ed-contact-grid">
     <div class="ed-contact-left">
-      <h2 class="ed-title ed-title--md" data-aos="fade-up" data-i18n="cta.headline">Construyamos algo grande juntos</h2>
-      <p class="ed-small" data-aos="fade-up" data-aos-delay="40" data-i18n="contact.subtitle">Cuéntame qué necesitas y te propongo un camino claro para lograrlo.</p>
-      <div class="ed-social" data-aos="fade-up" data-aos-delay="80">
+      <h2 class="ed-title ed-title--md" data-i18n="cta.headline">Construyamos algo grande juntos</h2>
+      <p class="ed-small" data-i18n="contact.subtitle">Cuéntame qué necesitas y te propongo un camino claro para lograrlo.</p>
+      <div class="ed-social">
         <a href="mailto:gutierrezgustavocanul@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
         <a href="https://wa.me/529983490952?text=Hola%20Gustavo%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20contactarte." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
         <a href="https://www.linkedin.com/in/gustavogutierrezcanul/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
@@ -2637,7 +2678,7 @@
         <a href="https://twitter.com/GustavoGtzzz" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
       </div>
 
-      <form id="contactForm" class="ed-form" novalidate data-aos="fade-up" data-aos-delay="120">
+      <form id="contactForm" class="ed-form" novalidate>
         <div class="ed-form-row">
           <input type="text" id="fname" name="name" class="ed-input" aria-label="Nombre" data-i18n-ph="form.ph.name" placeholder="Juan Pérez" required />
           <input type="email" id="femail" name="email" class="ed-input" aria-label="Email" data-i18n-ph="form.ph.email" placeholder="juan@empresa.com" required />
@@ -2661,14 +2702,14 @@
         </div>
       </form>
 
-      <ul class="ed-contact-lines" data-aos="fade-up">
+      <ul class="ed-contact-lines">
         <li><i class="bi bi-envelope"></i> <a href="mailto:gutierrezgustavocanul@gmail.com">gutierrezgustavocanul@gmail.com</a></li>
         <li><i class="bi bi-telephone"></i> <a href="tel:+529983490952">(+52) 998 349 0952</a></li>
         <li><i class="bi bi-geo-alt"></i> <span data-i18n="contact.location.val">Cancún, Quintana Roo, México</span></li>
       </ul>
     </div>
     <div class="ed-contact-media">
-      <figure class="ed-frame" data-aos="fade-up">
+      <figure class="ed-frame">
         <span class="ed-frame-corner ed-frame-corner--tl" aria-hidden="true"></span>
         <span class="ed-frame-corner ed-frame-corner--br" aria-hidden="true"></span>
         <div class="ed-frame-inner">
@@ -3800,6 +3841,71 @@ window.addEventListener('load', () => AOS.refresh());
   sec.addEventListener('mouseenter', () => { clearTimeout(timer); bar.style.animationPlayState = 'paused'; });
   sec.addEventListener('mouseleave', () => { bar.style.animationPlayState = 'running'; timer = setTimeout(() => show(i + 1), 3000); });
   show(0);
+})();
+</script>
+
+<script>
+/* ================================================================
+   SCROLL REVEAL — secciones después del carrusel
+================================================================ */
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  const scopes = [...document.querySelectorAll('.wwd ~ section.ed-sec'), document.querySelector('footer')].filter(Boolean);
+  const rules = [
+    ['.ed-proj-media, .ed-contact-media, .ed-shapes, .ed-frame', 'wipe'],
+    ['.ed-item, .ed-exp, .ed-proc-col, .ed-fact, .ed-two > div, .ed-slider', 'tilt'],
+    ['.ed-proj-text', 'side'],
+    ['.ed-kicker, .ed-cat', 'kicker'],
+    ['.ed-pill, .ed-chip, .ed-navbtn, .ed-counter, .ed-social a, .ed-contact-badge', 'pop'],
+    ['.ed-caps, .ed-softlist, .ed-dots, .ed-plain, .ed-contact-lines', 'list'],
+    ['.ed-lead, .ed-small, .ed-metric, .ed-tags, .ed-item-sub, .ed-h3, .ed-exp-co, .ed-item-head, .ed-exp-body h3, .ed-progress, .ed-form-row, form .ed-input, form button, .ed-note, .footer-grid > *, .footer-inner > p', 'up']
+  ];
+  const targets = [];
+  scopes.forEach(scope => rules.forEach(([sel, type]) => scope.querySelectorAll(sel).forEach(el => {
+    if (el.dataset.sr || el.closest('.ed-slide') || el.classList.contains('ed-title')) return;
+    let t = type;
+    if (t === 'side') t = el.closest('.ed-proj--rev') ? 'left' : 'right';
+    if (t === 'wipe' && el.closest('.ed-proj--rev')) t = 'wipe-r';
+    el.dataset.sr = t;
+    if (t === 'list') [...el.children].forEach((c, i) => c.style.setProperty('--i', i));
+    targets.push(el);
+  })));
+  root.classList.add('sr-on');
+
+  const done = el => {
+    el.classList.add('sr-done');
+  };
+  const io = new IntersectionObserver(entries => {
+    const vis = entries.filter(e => e.isIntersecting).map(e => e.target)
+      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
+    vis.forEach((el, k) => {
+      el.style.setProperty('--sr-d', Math.min(k * 90, 720) + 'ms');
+      el.classList.add('sr-in');
+      io.unobserve(el);
+      const n = el.dataset.sr === 'list' ? el.children.length : 0;
+      const total = 1400 + Math.min(k * 90, 720) + n * 70;
+      setTimeout(() => done(el), total);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(el => io.observe(el));
+
+  /* Respaldo: si el usuario hace scroll muy rápido o salta con el menú,
+     todo lo que ya quedó atrás se muestra para que nada se quede oculto */
+  let pending = targets.slice(), ticking = false;
+  const sweep = () => {
+    ticking = false;
+    const vh = innerHeight;
+    pending = pending.filter(el => {
+      if (el.classList.contains('sr-in')) return false;
+      if (el.getBoundingClientRect().top < vh * 0.2) { el.classList.add('sr-in', 'sr-done'); io.unobserve(el); return false; }
+      return true;
+    });
+    if (!pending.length) removeEventListener('scroll', onScroll);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; setTimeout(() => requestAnimationFrame(sweep), 250); } };
+  addEventListener('scroll', onScroll, { passive: true });
 })();
 </script>
 </body>
