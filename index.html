@@ -1414,6 +1414,43 @@
     .section-label { font-size: 0.8rem; }
     .section-subtitle, .exp-desc, .about-text p { line-height: 1.75; }
     .brand-name { font-weight: 600; letter-spacing: 0.06em; }
+  
+    /* ============================================================
+       LO QUE HACEMOS — carrusel (marquee) automático
+    ============================================================ */
+    .wwd { padding: 56px 0 48px; max-width: none; width: 100%; text-align: center; position: relative; overflow: hidden; }
+    .wwd-label {
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 28px;
+    }
+    .wwd-viewport {
+      overflow: hidden; width: 100%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+    }
+    .wwd-track {
+      display: flex; width: max-content; list-style: none; margin: 0; padding: 0;
+      animation: wwdScroll 60s linear infinite;
+    }
+    .wwd-viewport:hover .wwd-track { animation-play-state: paused; }
+    .wwd-item {
+      flex-shrink: 0; padding: 0 0 0 36px; white-space: nowrap;
+      font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 500; letter-spacing: -0.02em;
+      color: var(--muted); opacity: 0.8; transition: opacity 0.3s, color 0.3s;
+      display: flex; align-items: center; gap: 36px; line-height: 1.2;
+    }
+    .wwd-item::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: rgba(var(--accent-rgb),0.45); }
+    .wwd-item:hover { opacity: 1; color: var(--text); }
+    @keyframes wwdScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 640px) {
+      .wwd { padding: 40px 0 32px; }
+      .wwd-item { padding-left: 22px; gap: 22px; }
+      .wwd-track { animation-duration: 45s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wwd-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; row-gap: 12px; }
+      .wwd-item[aria-hidden="true"] { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1577,6 +1614,54 @@
 </section>
 
 
+
+
+<!-- ============================================================
+     LO QUE HACEMOS — carrusel automático
+============================================================ -->
+<section class="wwd" aria-labelledby="wwd-title">
+  <p class="wwd-label" id="wwd-title" data-i18n="wwd.label">Lo que hacemos</p>
+  <div class="wwd-viewport">
+    <ul class="wwd-track">
+        <li class="wwd-item"><span data-i18n="wwd.i1">Desarrollo Full Stack</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i2">ERPs a la medida</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i3">Aplicaciones web</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i4">Apps móviles</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i5">APIs REST</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i6">Automatización de procesos</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i7">Dashboards y KPIs</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i8">Sistemas en tiempo real</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i9">CMS a la medida</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i10">Sistemas de reservas</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i11">E-commerce</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i12">Pasarelas de pago</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i13">Facturación CFDI</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i14">PWA</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i15">Diseño UI/UX</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i16">SEO</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i17">Marketing digital</span></li>
+        <li class="wwd-item"><span data-i18n="wwd.i18">Integración con IA</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i1">Desarrollo Full Stack</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i2">ERPs a la medida</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i3">Aplicaciones web</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i4">Apps móviles</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i5">APIs REST</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i6">Automatización de procesos</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i7">Dashboards y KPIs</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i8">Sistemas en tiempo real</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i9">CMS a la medida</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i10">Sistemas de reservas</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i11">E-commerce</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i12">Pasarelas de pago</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i13">Facturación CFDI</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i14">PWA</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i15">Diseño UI/UX</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i16">SEO</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i17">Marketing digital</span></li>
+        <li class="wwd-item" aria-hidden="true"><span data-i18n="wwd.i18">Integración con IA</span></li>
+    </ul>
+  </div>
+</section>
 
 
 <!-- ============================================================
@@ -2745,6 +2830,25 @@ const T = {
     'hero.cta1':  'Iniciar Proyecto',
     'hero.cta2':  'Descargar CV',
     /* About */
+    'wwd.label': 'Lo que hacemos',
+    'wwd.i1': 'Desarrollo Full Stack',
+    'wwd.i2': 'ERPs a la medida',
+    'wwd.i3': 'Aplicaciones web',
+    'wwd.i4': 'Apps móviles',
+    'wwd.i5': 'APIs REST',
+    'wwd.i6': 'Automatización de procesos',
+    'wwd.i7': 'Dashboards y KPIs',
+    'wwd.i8': 'Sistemas en tiempo real',
+    'wwd.i9': 'CMS a la medida',
+    'wwd.i10': 'Sistemas de reservas',
+    'wwd.i11': 'E-commerce',
+    'wwd.i12': 'Pasarelas de pago',
+    'wwd.i13': 'Facturación CFDI',
+    'wwd.i14': 'PWA',
+    'wwd.i15': 'Diseño UI/UX',
+    'wwd.i16': 'SEO',
+    'wwd.i17': 'Marketing digital',
+    'wwd.i18': 'Integración con IA',
     'about.label':       'Sobre Mí',
     'about.left.title':  'Sobre Gustavo',
     'about.p1':          'Ingeniero en Desarrollo y Gestión de Software y cofundador de <strong>Atomyko</strong>, un estudio digital que une desarrollo de software y marketing digital para ayudar a las empresas a crecer.',
@@ -3009,6 +3113,25 @@ const T = {
     'hero.cta1':  'Start a Project',
     'hero.cta2':  'Download CV',
     /* About */
+    'wwd.label': 'What we do',
+    'wwd.i1': 'Full Stack Development',
+    'wwd.i2': 'Custom ERPs',
+    'wwd.i3': 'Web Apps',
+    'wwd.i4': 'Mobile Apps',
+    'wwd.i5': 'REST APIs',
+    'wwd.i6': 'Process Automation',
+    'wwd.i7': 'Dashboards & KPIs',
+    'wwd.i8': 'Real-Time Systems',
+    'wwd.i9': 'Custom CMS',
+    'wwd.i10': 'Booking Systems',
+    'wwd.i11': 'E-commerce',
+    'wwd.i12': 'Payment Gateways',
+    'wwd.i13': 'CFDI Invoicing',
+    'wwd.i14': 'PWA',
+    'wwd.i15': 'UI/UX Design',
+    'wwd.i16': 'SEO',
+    'wwd.i17': 'Digital Marketing',
+    'wwd.i18': 'AI Integration',
     'about.label':       'About Me',
     'about.left.title':  'About Gustavo',
     'about.p1':          'Software Development and Management Engineer and co-founder of <strong>Atomyko</strong>, a digital studio that combines software development and digital marketing to help businesses grow.',
