@@ -1826,6 +1826,58 @@
 
     #gamedev.ed-sec { padding-top: 96px; padding-bottom: 0; }
     .ed-sec .sec-shapes { display: none; }
+  
+    /* ============================================================
+       SINERGIA — hero y carrusel con el lenguaje editorial
+    ============================================================ */
+    /* Menú: botón píldora como el resto del sitio */
+    body.light .btn-hire {
+      border-radius: 999px; padding: 9px 20px; background: var(--sky); color: var(--pill-ink) !important;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      text-shadow: none; display: inline-flex; align-items: center; gap: 10px;
+    }
+    body.light .btn-hire::after { content: '\2197'; font-size: 0.9rem; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    body.light .btn-hire:hover::after { transform: translate(2px,-2px); }
+
+    /* Hero: título con la misma tinta y tracking que los títulos editoriales */
+    body.light .hero-name { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; letter-spacing: -0.045em; line-height: 1.0; }
+    body.light .available-badge { border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-weight: 500; letter-spacing: .01em; }
+    body.light .hero-accent-line { height: 2px; }
+    body.light .hero-scroll-btn {
+      width: auto; height: auto; border-radius: 999px; padding: 11px 20px; gap: 12px; align-self: flex-start;
+      background: var(--sky); color: var(--pill-ink); box-shadow: 0 10px 26px rgba(var(--sky-rgb),0.35);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero-scroll-txt { display: none; }
+    body.light .hero-scroll-txt { display: inline; }
+    /* Panel derecho: líneas finas y etiquetas tipo "kicker" */
+    body.light .hero-panel { border-bottom: 1px solid var(--line) !important; }
+    body.light .hero-panel:first-child { border-top: 1px solid var(--line) !important; }
+    body.light .hero-right .hero-panel-label { color: #8A8F98; font-weight: 500; letter-spacing: .16em; font-size: .7rem; }
+    body.light .hero-panel-link { color: var(--ink); border-bottom: 1px solid var(--ink); }
+    body.light .hero-panel-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Carrusel: banda con líneas finas, etiqueta kicker y tipografía grande */
+    body.light .wwd { padding: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 18px; }
+    body.light .wwd-label {
+      font-size: 0.7rem; letter-spacing: 0.16em; color: #8A8F98; margin: 0; padding: 14px 24px;
+      border-bottom: 1px solid var(--line); text-align: left; max-width: 1160px; margin-inline: auto;
+    }
+    body.light .wwd-viewport { padding: 22px 0; }
+    body.light .wwd-item {
+      color: var(--ink); opacity: 1; font-size: clamp(1.5rem, 3vw, 2.4rem); letter-spacing: -0.035em; padding-left: 40px; gap: 40px;
+    }
+    body.light .wwd-item::after {
+      content: '\2197'; width: auto; height: auto; background: none; border-radius: 0;
+      color: var(--sky); font-size: .7em; letter-spacing: 0;
+    }
+    body.light .wwd-item:nth-child(3n+2)::after { color: var(--accent3); }
+    body.light .wwd-item:hover { color: var(--accent); }
+    body.light .wwd-track { animation-duration: 70s; }
+    @media (max-width: 768px) {
+      body.light .wwd-item { padding-left: 24px; gap: 24px; }
+      body.light .wwd-label { padding: 12px 20px; }
+    }
   </style>
 </head>
 <body class="light">
@@ -1937,7 +1989,7 @@
     <p class="hero-desc" data-i18n="hero.desc">
       Cofundador & CTO de Atomyko. Desarrollo software a la medida, ERPs y automatizaciones que ayudan a las empresas a crecer en digital.
     </p>
-    <a href="#about" class="hero-scroll-btn" aria-label="Ver más">
+    <a href="#about" class="hero-scroll-btn" aria-label="Ver más"><span class="hero-scroll-txt" data-i18n="hero.panel1.link">Conocer más</span>
       <i class="bi bi-chevron-down"></i>
     </a>
   </div>
