@@ -1511,7 +1511,13 @@
     body.light .hero-right p { color: var(--text); }
     body.light .hero-right .hero-panel-label { color: var(--accent); }
     body.light .hero-right { padding: 6vh 0 24px 130px; justify-content: flex-start; align-self: start; }
-    body.light .hero-right .hero-panel { padding: 14px 0; }
+    body.light .hero-right .hero-panel { padding: 18px 0; }
+    /* Columnas del hero alineadas: mismo borde superior a ambos lados */
+    @media (min-width: 769px) {
+      body.light .hero { align-items: start; }
+      body.light .hero-left  { align-self: start; padding-top: clamp(40px, 7vh, 90px); }
+      body.light .hero-right { align-self: start; padding-top: clamp(40px, 7vh, 90px); }
+    }
     body.light .hero-social-row { gap: 10px; }
     body.light .hero-social-row a {
       width: 38px; height: 38px; border-radius: 50%;
