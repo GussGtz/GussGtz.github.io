@@ -1469,15 +1469,25 @@
     body.light .available-badge { background: rgba(var(--accent-rgb),0.06); border-color: rgba(var(--accent-rgb),0.25); color: var(--accent); }
     /* Paleta clara: azul vívido + naranja de contraste */
     body.light {
-      --accent:       #1E6BFF;
-      --accent-rgb:   30,107,255;
-      --accent-hi:    #1557E0;
-      --accent-soft:  #5B93FF;
+      /* Azul cielo amigable: --sky para rellenos, --accent (más profundo) para texto legible */
+      --sky:          #4DABFF;
+      --sky-rgb:      77,171,255;
+      --accent:       #0A72CF;   /* texto azul: contraste 4.9:1 sobre blanco */
+      --accent-rgb:   77,171,255; /* tintes, sombras y bordes en azul cielo */
+      --accent-hi:    #0A72CF;
+      --accent-soft:  #7CC2FF;
+      --accent-dim:   rgba(77,171,255,0.14);
+      --border:       rgba(77,171,255,0.28);
       --accent3:      #FF6B35;
       --accent3-rgb:  255,107,53;
-      --btn-grad:     linear-gradient(120deg, #3B86FF 0%, #1E6BFF 55%, #1557E0 100%);
-      --brand-grad:   linear-gradient(120deg, #1E6BFF 0%, #5B93FF 60%, #FF6B35 100%);
+      --on-accent:    #0B2540;   /* texto azul marino sobre botones claros: 6.2:1 */
+      --btn-grad:     linear-gradient(120deg, #8ACBFF 0%, #4DABFF 55%, #359DF7 100%);
+      --brand-grad:   linear-gradient(120deg, #4DABFF 0%, #8ACBFF 60%, #FF6B35 100%);
     }
+    body.light .btn-primary, body.light .btn-hire, body.light .svc-btn { text-shadow: none; }
+    body.light .hero-scroll-btn { background: var(--sky); color: var(--on-accent); box-shadow: 0 8px 26px rgba(var(--sky-rgb),0.45); }
+    body.light .exp-dot, body.light .cta-avail-dot { background: var(--sky); }
+    body.light .cert-btn:hover, body.light .overlay-btn { background: var(--sky); color: var(--on-accent); }
     /* Toques de naranja (decorativos) */
     body.light .hero-accent-line { background: var(--accent3); }
     body.light .available-badge .dot { background: var(--accent3); }
@@ -1510,7 +1520,7 @@
       box-shadow: 0 4px 14px rgba(17,27,46,0.12); font-size: 1rem;
       animation: none; opacity: 1;
     }
-    body.light .hero-social-row a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    body.light .hero-social-row a:hover { background: var(--sky); color: var(--on-accent); border-color: var(--sky); }
     body.light .hero-panel:nth-child(3) .hero-panel-label {
       color: var(--accent); display: inline-block; text-shadow: none;
       background: #fff; padding: 5px 14px; border-radius: 999px;
