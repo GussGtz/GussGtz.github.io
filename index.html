@@ -1645,6 +1645,8 @@
     .ed-exp-body h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 4px; }
     .ed-exp-co { font-size: 0.86rem; color: var(--accent); font-weight: 500; margin: 0 0 12px; }
     .ed-exp-co a { color: var(--accent); }
+    a.atk-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color .2s; }
+    a.atk-link:hover { color: var(--accent3); }
     .ed-exp { transition: background .35s; }
     .ed-exp:hover { background: linear-gradient(90deg, rgba(var(--sky-rgb),0.07), transparent 70%); }
 
@@ -2044,7 +2046,7 @@
 
     <div class="hero-panel">
       <p class="hero-panel-label" data-i18n="hero.panel1.title">Sobre Mí</p>
-      <p data-i18n="hero.panel1.desc">Ingeniero en Desarrollo y Gestión de Software en Cancún, con sistemas en producción para industria, gobierno y turismo.</p>
+      <p data-i18n-html="hero.panel1.desc">Ingeniero en Desarrollo y Gestión de Software y CTO de <a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a>, con sistemas en producción para industria, gobierno y turismo.</p>
       <a href="#about" class="hero-panel-link">
         <span data-i18n="hero.panel1.link">Conocer más</span> <i class="bi bi-arrow-right"></i>
       </a>
@@ -2260,9 +2262,9 @@
         <article class="ed-exp" data-aos="fade-up">
           <div class="ed-exp-when"><span class="ed-chip ed-chip--sky" data-i18n="exp0.period">Sep 2026 – Actualidad</span></div>
           <div class="ed-exp-body">
-            <h3 data-i18n="exp0.role">Desarrollador de Software</h3>
-            <p class="ed-exp-co" data-i18n="exp0.company">Soluciones para empresas · Cancún · Híbrido</p>
-            <p class="ed-small" data-i18n="exp0.desc">Desarrollo ERPs, apps web y móviles y automatizaciones para empresas de distintos sectores. Acompaño a cada cliente de principio a fin: descubrimiento, alcance, diseño, desarrollo, despliegue y soporte. Proyectos entregados: ERP para la industria del aluminio, sistema de apelaciones del TSJ Quintana Roo, Transfer-Cancun, GCS &amp; Asociados y reservas para barberías.</p>
+            <h3 data-i18n="exp0.role">CTO · Director de Tecnología</h3>
+            <p class="ed-exp-co" data-i18n-html="exp0.company"><a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a> · Cancún · Híbrido</p>
+            <p class="ed-small" data-i18n="exp0.desc">Dirijo el área de tecnología de Atomyko: software a la medida, ERPs, apps web y móviles y automatización de procesos para empresas de distintos sectores. Acompaño a cada cliente de principio a fin: descubrimiento, alcance, diseño, desarrollo, despliegue y soporte. Proyectos entregados: ERP para la industria del aluminio, sistema de apelaciones del TSJ Quintana Roo, Transfer-Cancun, GCS &amp; Asociados y reservas para barberías.</p>
             <p class="ed-tags">Vue 3 · Node.js · NestJS · PostgreSQL · TypeScript</p>
           </div>
         </article>
@@ -2520,7 +2522,7 @@
         <article class="ed-proj" data-aos="fade-up">
           <div class="ed-proj-text">
             <div class="ed-item-head"><h3 data-i18n="p9.title">Transfer-Cancun · Reservas de Transporte</h3><a href="https://transfer-cancun.com" target="_blank" rel="noopener" aria-label="Ver sitio"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
-            <p class="ed-small" data-i18n="p9.desc">Sitio de reservas en 4 idiomas con un panel de administración a la medida: vehículos, tarifas por zona, hoteles, tours y el contenido del sitio, todo sin tocar código.</p>
+            <p class="ed-small" data-i18n-html="p9.desc">Sitio de reservas en 4 idiomas con un panel de administración a la medida: vehículos, tarifas por zona, hoteles, tours y el contenido del sitio, todo sin tocar código. Desarrollado en <a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a>.</p>
             <p class="ed-metric" data-i18n="p9.metric">4 idiomas · Panel admin · CMS a medida</p>
             <p class="ed-tags">Vue 3 · TypeScript · Pinia · vue-i18n · PHP · MySQL · Stripe</p>
             <p class="ed-cat" data-i18n="ed.cat.site">Sitio web y panel</p>
@@ -2802,7 +2804,7 @@ const T = {
     'hero.name':  'Soy Gustavo,<br>Desarrollador<br>Full Stack',
     'hero.desc':  'Convierto procesos lentos en sistemas ágiles: software a la medida, ERPs y automatizaciones que se notan en el día a día del negocio.',
     'hero.panel1.title': 'Sobre Mí',
-    'hero.panel1.desc':  'Ingeniero en Desarrollo y Gestión de Software en Cancún, con sistemas en producción para industria, gobierno y turismo.',
+    'hero.panel1.desc':  'Ingeniero en Desarrollo y Gestión de Software y CTO de <a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a>, con sistemas en producción para industria, gobierno y turismo.',
     'hero.panel1.link':  'Conocer más',
     'hero.panel2.title': 'Mi Trabajo',
     'hero.panel2.desc':  'Del primer boceto al despliegue: plataformas web, apps móviles y paneles que los equipos usan todos los días.',
@@ -3053,14 +3055,14 @@ const T = {
     's6.li2': 'Contenido y campañas que convierten',
     's6.li3': 'Posicionamiento SEO',
     's6.li4': 'Diseño UI/UX y branding',
-    'exp0.role': 'Desarrollador de Software',
-    'exp0.company': 'Soluciones para empresas · Cancún · Híbrido',
+    'exp0.role': 'CTO · Director de Tecnología',
+    'exp0.company': '<a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a> · Cancún · Híbrido',
     'exp0.period': 'Sep 2026 – Actualidad',
-    'exp0.desc': 'Desarrollo ERPs, apps web y móviles y automatizaciones para empresas de distintos sectores. Acompaño a cada cliente de principio a fin: descubrimiento, alcance, diseño, desarrollo, despliegue y soporte. Proyectos entregados: ERP para la industria del aluminio, sistema de apelaciones del TSJ Quintana Roo, Transfer-Cancun, GCS & Asociados y reservas para barberías.',
+    'exp0.desc': 'Dirijo el área de tecnología de Atomyko: software a la medida, ERPs, apps web y móviles y automatización de procesos para empresas de distintos sectores. Acompaño a cada cliente de principio a fin: descubrimiento, alcance, diseño, desarrollo, despliegue y soporte. Proyectos entregados: ERP para la industria del aluminio, sistema de apelaciones del TSJ Quintana Roo, Transfer-Cancun, GCS & Asociados y reservas para barberías.',
     'exp1.period': 'Ene – Abr 2026',
     'exp4.period': 'Sep – Dic 2024',
     'p9.title': 'Transfer-Cancun · Reservas de Transporte',
-    'p9.desc': 'Sitio de reservas en 4 idiomas con un panel de administración a la medida: vehículos, tarifas por zona, hoteles, tours y el contenido del sitio, todo sin tocar código.',
+    'p9.desc': 'Sitio de reservas en 4 idiomas con un panel de administración a la medida: vehículos, tarifas por zona, hoteles, tours y el contenido del sitio, todo sin tocar código. Desarrollado en <a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a>.',
     'p9.metric': '4 idiomas · Panel admin · CMS a medida',
     /* Toasts */
     'toast.warn.title': 'Campos incompletos',
@@ -3087,7 +3089,7 @@ const T = {
     'hero.name':  'I\'m Gustavo,<br>Full Stack<br>Developer',
     'hero.desc':  'I turn slow processes into agile systems: custom software, ERPs and automations that make a visible difference in daily operations.',
     'hero.panel1.title': 'About Me',
-    'hero.panel1.desc':  'Software Development and Management Engineer based in Cancún, with live systems for industry, government and tourism.',
+    'hero.panel1.desc':  'Software Development and Management Engineer and CTO of <a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a>, with live systems for industry, government and tourism.',
     'hero.panel1.link':  'Learn more',
     'hero.panel2.title': 'My Work',
     'hero.panel2.desc':  'From first sketch to deployment: web platforms, mobile apps and dashboards that teams use every day.',
@@ -3338,14 +3340,14 @@ const T = {
     's6.li2': 'Content and campaigns that convert',
     's6.li3': 'SEO positioning',
     's6.li4': 'UI/UX design and branding',
-    'exp0.role': 'Software Developer',
-    'exp0.company': 'Business solutions · Cancún · Hybrid',
+    'exp0.role': 'CTO · Chief Technology Officer',
+    'exp0.company': '<a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a> · Cancún · Hybrid',
     'exp0.period': 'Sep 2026 – Present',
-    'exp0.desc': 'I build ERPs, web and mobile apps and automations for companies across different industries. I guide each client end to end: discovery, scope, design, development, deployment and support. Delivered projects: an ERP for the aluminum industry, the TSJ Quintana Roo appeals system, Transfer-Cancun, GCS & Asociados and barbershop bookings.',
+    'exp0.desc': 'I lead technology at Atomyko: custom software, ERPs, web and mobile apps and process automation for companies across different industries. I guide each client end to end: discovery, scope, design, development, deployment and support. Delivered projects: an ERP for the aluminum industry, the TSJ Quintana Roo appeals system, Transfer-Cancun, GCS & Asociados and barbershop bookings.',
     'exp1.period': 'Jan – Apr 2026',
     'exp4.period': 'Sep – Dec 2024',
     'p9.title': 'Transfer-Cancun · Transportation Bookings',
-    'p9.desc': 'Booking site in 4 languages with a custom admin panel: vehicles, zone rates, hotels, tours and site content, all without touching code.',
+    'p9.desc': 'Booking site in 4 languages with a custom admin panel: vehicles, zone rates, hotels, tours and site content, all without touching code. Built at <a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a>.',
     'p9.metric': '4 languages · Admin panel · Custom CMS',
     /* Toasts */
     'toast.warn.title': 'Incomplete fields',
