@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Gustavo Gutierrez · Desarrollador Full Stack · Cofundador & CTO de Atomyko</title>
   <meta name="description" content="Desarrollador Full Stack, cofundador y CTO de Atomyko. Software a la medida, ERPs, apps y automatización con Vue, Node.js, NestJS y PostgreSQL desde Cancún, México." />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-gg.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/logo-gg.png" />
-  <link rel="apple-touch-icon" href="assets/logo-gg.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-gg.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
@@ -957,18 +957,19 @@
     }
     .brand-mascot img {
       width: 100%; height: 100%; object-fit: contain; display: block;
-      /* Dark mode: invierte (blanco→negro, negro→blanco) y screen
-         elimina el fondo negro → trazos blancos flotando */
-      filter: invert(1);
-      mix-blend-mode: screen;
     }
-    body.light .brand-mascot img {
-      filter: none;
-      mix-blend-mode: multiply; /* light mode: fondo blanco desaparece */
-    }
+    /* Logo GG: versión blanca en tema oscuro, negra en tema claro */
+    .logo-on-light { display: none !important; }
+    body.light .logo-on-dark { display: none !important; }
+    body.light .logo-on-light { display: block !important; }
     .brand-wrap:hover .brand-mascot {
-      transform: rotate(-8deg) scale(1.1);
+      transform: scale(1.08);
     }
+    .brand-name {
+      font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px;
+      font-size: 0.98rem; line-height: 1; color: var(--text); text-shadow: none;
+    }
+    .brand-name:hover { text-shadow: none; }
 
     /* Wrapper badge flotante hero */
     .mascot-badge {
@@ -993,18 +994,12 @@
 
     /* Mascota footer — sin círculo, más grande */
     .footer-mascot {
-      width: 64px; height: 64px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 10px;
+      width: 120px;
+      display: flex; align-items: center; justify-content: flex-start;
+      margin-bottom: 16px;
     }
     .footer-mascot img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-      filter: invert(1);
-      mix-blend-mode: screen;
-    }
-    body.light .footer-mascot img {
-      filter: none;
-      mix-blend-mode: multiply;
+      width: 100%; height: auto; display: block;
     }
 
     /* ============================================================
@@ -1435,9 +1430,10 @@
 <header id="top">
   <a href="#top" class="brand-wrap">
     <div class="brand-mascot">
-      <img src="assets/logodev.png" alt="GussGtz mascot" loading="eager" />
+      <img class="logo-on-dark" src="assets/logo-gg-mark-light.png" alt="" loading="eager" />
+      <img class="logo-on-light" src="assets/logo-gg-mark-dark.png" alt="" loading="eager" />
     </div>
-    <span class="logo">&lt;GussGtz /&gt;</span>
+    <span class="logo brand-name">Gustavo Gutierrez</span>
   </a>
 
   <nav aria-label="Navegación principal">
@@ -2601,9 +2597,9 @@
       <!-- Brand -->
       <div class="footer-brand">
         <div class="footer-mascot">
-          <img src="assets/logodev.png" alt="GussGtz logo" loading="lazy" />
+          <img class="logo-on-dark" src="assets/logo-gg-full-light.png" alt="Gustavo Gutierrez" loading="lazy" />
+          <img class="logo-on-light" src="assets/logo-gg-full-dark.png" alt="Gustavo Gutierrez" loading="lazy" />
         </div>
-        <span class="logo">&lt;GussGtz /&gt;</span>
         <p data-i18n="footer.desc">Desarrollador Web especializado en Node.js, JavaScript y PostgreSQL. Construyo sistemas escalables con código limpio y buenas prácticas.</p>
       </div>
 
