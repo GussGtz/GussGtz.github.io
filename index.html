@@ -2473,7 +2473,7 @@
             <p class="ed-tags">Unity · C# · Pixel Art · 2D · PC</p>
             <p class="ed-cat" data-i18n="ed.cat.game">Videojuego</p>
           </div>
-          <a class="ed-proj-media" style="--tile:#FFDDE6" href="https://max-lara.itch.io/etaria" target="_blank" rel="noopener" aria-label="Etaria"><img src="assets/videojuego.png" alt="Etaria · RPG de Plataformas 2D" loading="lazy" /></a>
+          <a class="ed-proj-media" style="--tile:#FFDDE6" href="https://max-lara.itch.io/etaria" target="_blank" rel="noopener" aria-label="Etaria"><img src="assets/videojuego.png" alt="Etaria · RPG de Plataformas 2D" loading="lazy" decoding="async" /></a>
         </article>
 
       </div>
@@ -3713,7 +3713,14 @@ window.addEventListener('load', () => AOS.refresh());
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('ed-in'); io.unobserve(e.target); }
   }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.ed-line-top, .ed-title').forEach(el => io.observe(el));
+  document.querySelectorAll('.ed-line-top').forEach(el => io.observe(el));
+  /* Los títulos están recortados (clip-path) al inicio; observamos su contenedor */
+  const tio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.querySelectorAll(':scope > .ed-title, :scope > .ed-dark-head > .ed-title, :scope > .ed-contact-left > .ed-title').forEach(t => t.classList.add('ed-in')); tio.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.ed-wrap, .ed-contact-grid').forEach(el => tio.observe(el));
+  /* Respaldo: si algo falla, mostrar todos los títulos */
+  setTimeout(() => document.querySelectorAll('.ed-title').forEach(t => { const r = t.parentElement.getBoundingClientRect(); if (r.top < innerHeight) t.classList.add('ed-in'); }), 2500);
 
   const slides = [...document.querySelectorAll('#certSlider .ed-slide')];
   if (!slides.length) return;
