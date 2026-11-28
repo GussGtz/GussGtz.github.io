@@ -56,11 +56,11 @@
        VARIABLES — LIGHT MODE
     ============================================================ */
     body.light {
-      --bg:           #F6F8FC;
-      --bg-2:         #E9EEF8;
-      --panel:        rgba(17,27,46,0.03);
-      --text:         #0B1324;
-      --muted:        #4A5670;
+      --bg:           #FFFFFF;
+      --bg-2:         #F6F7F9;
+      --panel:        rgba(17,27,46,0.025);
+      --text:         #33363B;
+      --muted:        #5C6270;
       --accent:       #315BF2;
       --accent-rgb:   49,91,242;
       --accent-hi:    #2448D6;
@@ -71,11 +71,11 @@
       --on-accent:    #FFFFFF;
       --border:       rgba(var(--accent-rgb),0.16);
       --accent-dim:   rgba(var(--accent-rgb),0.09);
-      --card-bg:      linear-gradient(160deg, #FFFFFF 0%, #F8FAFF 100%);
-      --card-shadow:  0 10px 30px rgba(17,27,46,0.07);
-      --header-bg:    rgba(246,248,252,0.85);
-      --footer-bg:    #EEF2FA;
-      --bg-0:         rgba(246,248,252,0);
+      --card-bg:      #FFFFFF;
+      --card-shadow:  0 6px 24px rgba(17,27,46,0.06);
+      --header-bg:    rgba(255,255,255,0.92);
+      --footer-bg:    #F6F7F9;
+      --bg-0:         rgba(255,255,255,0);
       --glow:         0 0 28px rgba(var(--accent-rgb),0.16);
       --brand-grad:   linear-gradient(120deg, #315BF2 0%, #4C6FFF 50%, #0D9488 100%);
     }
@@ -1451,9 +1451,34 @@
       .wwd-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; row-gap: 12px; }
       .wwd-item[aria-hidden="true"] { display: none; }
     }
+  
+    /* ============================================================
+       MODO CLARO ÚNICO — estilo limpio (blanco + toques azules)
+    ============================================================ */
+    body.light .hero-name,
+    body.light .section-title {
+      background: none !important; animation: none !important;
+      -webkit-text-fill-color: var(--text) !important; color: var(--text) !important;
+    }
+    body.light .edge-fill, body.light .sh-wrap, body.light .sec-shapes,
+    body.light .hero::before, body.light .hero::after { display: none !important; }
+    body.light .exp-timeline::before { background: linear-gradient(180deg, var(--accent), rgba(var(--accent-rgb),0.15)) !important; }
+    body.light header { box-shadow: 0 1px 0 rgba(17,27,46,0.06); }
+    body.light .hero-orb, body.light #cursor-glow { display: none !important; }
+    body.light .hero-panel:nth-child(3) .hero-panel-label { animation: none; color: var(--text); }
+    body.light .available-badge { background: rgba(var(--accent-rgb),0.06); border-color: rgba(var(--accent-rgb),0.25); color: var(--accent); }
+    body.light .hero-right {
+      background: rgba(255,255,255,0.9);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-radius: 16px; padding: 24px 28px; margin-left: 40px;
+    }
+    @media (max-width: 768px) {
+      body.light .hero-center--dark { display: block !important; }
+      body.light .hero-right { margin-left: 0; padding: 20px; }
+    }
   </style>
 </head>
-<body>
+<body class="light">
 <div id="page-wrap">
 <div id="cursor-glow" aria-hidden="true"></div>
 
@@ -3438,7 +3463,7 @@ function applyTheme(dark) {
 document.getElementById('themeToggle').style.display = 'none';
 
 // Init theme
-applyTheme(isDark);
+applyTheme(false); // Sitio solo en modo claro
 
 /* ================================================================
    AOS
