@@ -1709,6 +1709,11 @@
       transition: transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
     }
     .ed-proj-media--phone img { object-fit: contain; }
+    .ed-proj-media { flex-direction: column; gap: 14px; }
+    .ed-proj-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: var(--sky); color: var(--pill-ink); font-size: .74rem; font-weight: 600; letter-spacing: .04em; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+    .ed-proj-link i { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    a.ed-proj-media:hover .ed-proj-link { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(var(--sky-rgb),.4); }
+    a.ed-proj-media:hover .ed-proj-link i { transform: translate(3px,-3px); }
     .ed-proj:hover .ed-proj-media img { transform: scale(1.035) rotate(-0.6deg); box-shadow: 0 22px 50px rgba(17,27,46,0.14); }
     .ed-proj--rev .ed-proj-text { order: 2; border-left: 1px solid var(--line); }
     .ed-proj--rev .ed-proj-media { order: 1; border-left: none; padding-left: 44px; }
@@ -2524,7 +2529,7 @@
             <p class="ed-tags">Vue 3 · TypeScript · Pinia · vue-i18n · PHP · MySQL · Stripe</p>
             <p class="ed-cat" data-i18n="ed.cat.site">Sitio web y panel</p>
           </div>
-          <a class="ed-proj-media" style="--tile:#D4F4E2" href="https://transfer-cancun.com" target="_blank" rel="noopener" aria-label="Transfer-Cancun"><img src="assets/transfer-cancun.jpg" alt="Transfer-Cancun · Reservas de transporte" loading="lazy" /></a>
+          <a class="ed-proj-media" style="--tile:#D4F4E2" href="https://transfer-cancun.com" target="_blank" rel="noopener" aria-label="Transfer-Cancun"><img src="assets/transfer-cancun.jpg" alt="Transfer-Cancun · Reservas de transporte" loading="lazy" /><span class="ed-proj-link"><span data-i18n="proj.link.site">Visitar sitio</span> · transfer-cancun.com <i class="bi bi-arrow-up-right"></i></span></a>
         </article>
 
         <!-- 2 -->
@@ -2548,7 +2553,7 @@
             <p class="ed-tags">Vue 3 · Tailwind · Pinia · Node.js · PostgreSQL · <a href="https://github.com/GussGtz/sigep-gc" target="_blank" rel="noopener">GitHub</a></p>
             <p class="ed-cat" data-i18n="ed.cat.web">Aplicación web</p>
           </div>
-          <a class="ed-proj-media" style="--tile:#D6ECFF" href="https://sigep-gc.onrender.com" target="_blank" rel="noopener" aria-label="Glass Caribe"><img src="assets/sigep-web.png" alt="Sistema de Gestión Operativa · Glass Caribe" loading="lazy" /></a>
+          <a class="ed-proj-media" style="--tile:#D6ECFF" href="https://sigep-gc.onrender.com" target="_blank" rel="noopener" aria-label="Glass Caribe"><img src="assets/sigep-web.png" alt="Sistema de Gestión Operativa · Glass Caribe" loading="lazy" /><span class="ed-proj-link"><span data-i18n="proj.link.demo">Ver demo en vivo</span> · sigep-gc.onrender.com <i class="bi bi-arrow-up-right"></i></span></a>
         </article>
 
         <!-- 4 -->
@@ -2560,7 +2565,7 @@
             <p class="ed-tags">Capacitor 8 · Vue 3 · Android · GPS · Web Push</p>
             <p class="ed-cat" data-i18n="ed.cat.mobile">Aplicación móvil</p>
           </div>
-          <a class="ed-proj-media ed-proj-media--phone" style="--tile:#FFE3D3" href="https://github.com/GussGtz/sigep-gc/releases/tag/v1.0.0" target="_blank" rel="noopener" aria-label="App Android"><img src="assets/android.jpeg" alt="App de Entregas en Tiempo Real · Android" loading="lazy" /></a>
+          <a class="ed-proj-media ed-proj-media--phone" style="--tile:#FFE3D3" href="https://github.com/GussGtz/sigep-gc/releases/tag/v1.0.0" target="_blank" rel="noopener" aria-label="App Android"><img src="assets/android.jpeg" alt="App de Entregas en Tiempo Real · Android" loading="lazy" /><span class="ed-proj-link"><span data-i18n="proj.link.apk">Descargar APK</span> · github.com <i class="bi bi-arrow-up-right"></i></span></a>
         </article>
 
         <!-- 5 -->
@@ -2572,7 +2577,7 @@
             <p class="ed-tags">Unity · C# · Pixel Art · 2D · PC</p>
             <p class="ed-cat" data-i18n="ed.cat.game">Videojuego</p>
           </div>
-          <a class="ed-proj-media" style="--tile:#FFDDE6" href="https://max-lara.itch.io/etaria" target="_blank" rel="noopener" aria-label="Etaria"><img src="assets/videojuego.png" alt="Etaria · RPG de Plataformas 2D" loading="lazy" decoding="async" /></a>
+          <a class="ed-proj-media" style="--tile:#FFDDE6" href="https://max-lara.itch.io/etaria" target="_blank" rel="noopener" aria-label="Etaria"><img src="assets/videojuego.png" alt="Etaria · RPG de Plataformas 2D" loading="lazy" decoding="async" /><span class="ed-proj-link"><span data-i18n="proj.link.game">Jugar ahora</span> · max-lara.itch.io <i class="bi bi-arrow-up-right"></i></span></a>
         </article>
 
       </div>
@@ -2977,6 +2982,10 @@ const T = {
     'gd.p7.desc': 'Actualizaciones, corrección de bugs, DLC y feedback continuo de usuarios.',
     /* Projects */
     'proj.label':    'Proyectos',
+    'proj.link.site': 'Visitar sitio',
+    'proj.link.demo': 'Ver demo en vivo',
+    'proj.link.apk': 'Descargar APK',
+    'proj.link.game': 'Jugar ahora',
     'proj.title':    'Trabajo Destacado',
     'proj.subtitle': 'Sistemas en uso por empresas e instituciones, desde el diseño de la base de datos hasta la última pantalla.',
     'p1.title':  'Glass Caribe · Gestión de Pedidos',
@@ -3252,6 +3261,10 @@ const T = {
     'gd.p7.desc': 'Updates, bug fixes, DLC and continuous user feedback.',
     /* Projects */
     'proj.label':    'Projects',
+    'proj.link.site': 'Visit site',
+    'proj.link.demo': 'View live demo',
+    'proj.link.apk': 'Download APK',
+    'proj.link.game': 'Play now',
     'proj.title':    'Featured Work',
     'proj.subtitle': 'Systems in use by companies and institutions, from database design to the final screen.',
     'p1.title':  'Glass Caribe · Order Management',
