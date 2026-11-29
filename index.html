@@ -1704,7 +1704,7 @@
     .ed-cat { margin-top: auto; padding-top: 22px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
     .ed-proj-media { display: flex; align-items: center; justify-content: center; padding: 24px; border-left: 1px solid var(--line); background: #fff; overflow: hidden; }
     .ed-proj-media img {
-      width: 100%; height: 100%; max-height: 312px; object-fit: cover; border-radius: 6px;
+      width: 100%; height: auto; max-height: 340px; object-fit: contain; border-radius: 6px;
       background: var(--tile); padding: 22px; box-sizing: border-box;
       transition: transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
     }
@@ -2518,30 +2518,6 @@
         <!-- 1 -->
         <article class="ed-proj">
           <div class="ed-proj-text">
-            <div class="ed-item-head"><h3 data-i18n="p3.title">Sistema de Gestión Operativa · Glass Caribe</h3><a href="https://sigep-gc.onrender.com" target="_blank" rel="noopener" aria-label="Ver demo"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
-            <p class="ed-small" data-i18n="p3.desc">Digitalizó el 100% del flujo de pedidos de Glass Caribe — cero hojas de cálculo, cero correos de seguimiento. Dashboard en tiempo real, exportación XLSX en segundos y 2 roles de acceso diferenciados.</p>
-            <p class="ed-metric" data-i18n="p3.metric">100% flujo digitalizado · Live sin refresh · 0 procesos manuales</p>
-            <p class="ed-tags">Vue 3 · Tailwind · Pinia · Node.js · PostgreSQL · <a href="https://github.com/GussGtz/sigep-gc" target="_blank" rel="noopener">GitHub</a></p>
-            <p class="ed-cat" data-i18n="ed.cat.web">Aplicación web</p>
-          </div>
-          <a class="ed-proj-media" style="--tile:#D6ECFF" href="https://sigep-gc.onrender.com" target="_blank" rel="noopener" aria-label="Glass Caribe"><img src="assets/sigep-web.png" alt="Sistema de Gestión Operativa · Glass Caribe" loading="lazy" /></a>
-        </article>
-
-        <!-- 2 -->
-        <article class="ed-proj ed-proj--rev">
-          <div class="ed-proj-text">
-            <div class="ed-item-head"><h3 data-i18n="p4.title">App de Entregas en Tiempo Real · Android</h3><a href="https://github.com/GussGtz/sigep-gc/releases/tag/v1.0.0" target="_blank" rel="noopener" aria-label="Descargar APK"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
-            <p class="ed-small" data-i18n="p4.desc">Eliminó las llamadas de seguimiento: GPS en background muestra la ubicación exacta de cada conductor en tiempo real. Push nativo, sin drenar batería y APK lista para instalar en cualquier Android.</p>
-            <p class="ed-metric" data-i18n="p4.metric">0 llamadas de seguimiento · GPS background · APK v1.0</p>
-            <p class="ed-tags">Capacitor 8 · Vue 3 · Android · GPS · Web Push</p>
-            <p class="ed-cat" data-i18n="ed.cat.mobile">Aplicación móvil</p>
-          </div>
-          <a class="ed-proj-media ed-proj-media--phone" style="--tile:#FFE3D3" href="https://github.com/GussGtz/sigep-gc/releases/tag/v1.0.0" target="_blank" rel="noopener" aria-label="App Android"><img src="assets/android.jpeg" alt="App de Entregas en Tiempo Real · Android" loading="lazy" /></a>
-        </article>
-
-        <!-- 3 -->
-        <article class="ed-proj">
-          <div class="ed-proj-text">
             <div class="ed-item-head"><h3 data-i18n="p9.title">Transfer-Cancun · Reservas de Transporte</h3><a href="https://transfer-cancun.com" target="_blank" rel="noopener" aria-label="Ver sitio"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
             <p class="ed-small" data-i18n-html="p9.desc">Sitio de reservas en 4 idiomas con un panel de administración a la medida: vehículos, tarifas por zona, hoteles, tours y el contenido del sitio, todo sin tocar código. Desarrollado en <a class="atk-link" href="https://atomyko.com" target="_blank" rel="noopener">Atomyko</a>.</p>
             <p class="ed-metric" data-i18n="p9.metric">4 idiomas · Panel admin · CMS a medida</p>
@@ -2551,7 +2527,7 @@
           <a class="ed-proj-media" style="--tile:#D4F4E2" href="https://transfer-cancun.com" target="_blank" rel="noopener" aria-label="Transfer-Cancun"><img src="assets/transfer-cancun.jpg" alt="Transfer-Cancun · Reservas de transporte" loading="lazy" /></a>
         </article>
 
-        <!-- 4 -->
+        <!-- 2 -->
         <article class="ed-proj ed-proj--rev">
           <div class="ed-proj-text">
             <div class="ed-item-head"><h3 data-i18n="p7.title">ApelacionesQR · Sistema Judicial</h3><i class="bi bi-arrow-up-right ed-arrow"></i></div>
@@ -2561,6 +2537,30 @@
             <p class="ed-cat" data-i18n="ed.cat.inst">Sistema institucional</p>
           </div>
           <div class="ed-proj-media" style="--tile:#FFF0BF"><img src="assets/apelaciones.png" alt="ApelacionesQR · Sistema Judicial" loading="lazy" /></div>
+        </article>
+
+        <!-- 3 -->
+        <article class="ed-proj">
+          <div class="ed-proj-text">
+            <div class="ed-item-head"><h3 data-i18n="p3.title">Sistema de Gestión Operativa · Glass Caribe</h3><a href="https://sigep-gc.onrender.com" target="_blank" rel="noopener" aria-label="Ver demo"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
+            <p class="ed-small" data-i18n="p3.desc">Digitalizó el 100% del flujo de pedidos de Glass Caribe — cero hojas de cálculo, cero correos de seguimiento. Dashboard en tiempo real, exportación XLSX en segundos y 2 roles de acceso diferenciados.</p>
+            <p class="ed-metric" data-i18n="p3.metric">100% flujo digitalizado · Live sin refresh · 0 procesos manuales</p>
+            <p class="ed-tags">Vue 3 · Tailwind · Pinia · Node.js · PostgreSQL · <a href="https://github.com/GussGtz/sigep-gc" target="_blank" rel="noopener">GitHub</a></p>
+            <p class="ed-cat" data-i18n="ed.cat.web">Aplicación web</p>
+          </div>
+          <a class="ed-proj-media" style="--tile:#D6ECFF" href="https://sigep-gc.onrender.com" target="_blank" rel="noopener" aria-label="Glass Caribe"><img src="assets/sigep-web.png" alt="Sistema de Gestión Operativa · Glass Caribe" loading="lazy" /></a>
+        </article>
+
+        <!-- 4 -->
+        <article class="ed-proj ed-proj--rev">
+          <div class="ed-proj-text">
+            <div class="ed-item-head"><h3 data-i18n="p4.title">App de Entregas en Tiempo Real · Android</h3><a href="https://github.com/GussGtz/sigep-gc/releases/tag/v1.0.0" target="_blank" rel="noopener" aria-label="Descargar APK"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
+            <p class="ed-small" data-i18n="p4.desc">Eliminó las llamadas de seguimiento: GPS en background muestra la ubicación exacta de cada conductor en tiempo real. Push nativo, sin drenar batería y APK lista para instalar en cualquier Android.</p>
+            <p class="ed-metric" data-i18n="p4.metric">0 llamadas de seguimiento · GPS background · APK v1.0</p>
+            <p class="ed-tags">Capacitor 8 · Vue 3 · Android · GPS · Web Push</p>
+            <p class="ed-cat" data-i18n="ed.cat.mobile">Aplicación móvil</p>
+          </div>
+          <a class="ed-proj-media ed-proj-media--phone" style="--tile:#FFE3D3" href="https://github.com/GussGtz/sigep-gc/releases/tag/v1.0.0" target="_blank" rel="noopener" aria-label="App Android"><img src="assets/android.jpeg" alt="App de Entregas en Tiempo Real · Android" loading="lazy" /></a>
         </article>
 
         <!-- 5 -->
