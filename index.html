@@ -1959,6 +1959,20 @@
       .sr-on [data-sr], .sr-on [data-sr] > *, .sr-on [data-sr] img { opacity: 1 !important; animation: none !important; scale: 1 !important; }
     }
   </style>
+
+  <style>
+    /* Ajustes móviles: botones compactos */
+    .btn-hire { white-space: nowrap; }
+    @media (max-width: 600px) {
+      .btn-hire { padding: 8px 14px !important; font-size: .68rem !important; letter-spacing: .06em; min-height: 0 !important; line-height: 1.2 !important; }
+      .ed-pill { padding: 10px 18px; font-size: .7rem; }
+      .ed-proj-link { padding: 7px 14px; font-size: .68rem; max-width: 100%; }
+      .ed-proj-media { padding: 16px 0 0; gap: 10px; }
+    }
+    @media (max-width: 380px) {
+      .btn-hire { display: none !important; }
+    }
+  </style>
 </head>
 <body class="light">
 <div id="page-wrap">
@@ -2429,6 +2443,7 @@
           <li>React</li>
           <li>Next.js</li>
           <li>C#</li>
+          <li>.NET</li>
         </ul>
       </div>
       <div class="ed-proc-col">
@@ -2553,7 +2568,7 @@
             <p class="ed-tags">Vue 3 · Tailwind · Pinia · Node.js · PostgreSQL · <a href="https://github.com/GussGtz/sigep-gc" target="_blank" rel="noopener">GitHub</a></p>
             <p class="ed-cat" data-i18n="ed.cat.web">Aplicación web</p>
           </div>
-          <a class="ed-proj-media" style="--tile:#D6ECFF" href="https://sigep-gc.onrender.com" target="_blank" rel="noopener" aria-label="Glass Caribe"><img src="assets/sigep-web.png" alt="Sistema de Gestión Operativa · Glass Caribe" loading="lazy" /><span class="ed-proj-link"><span data-i18n="proj.link.demo">Ver demo en vivo</span> · sigep-gc.onrender.com <i class="bi bi-arrow-up-right"></i></span></a>
+          <div class="ed-proj-media" style="--tile:#D6ECFF"><img src="assets/sigep-web.png" alt="Sistema de Gestión Operativa · Glass Caribe" loading="lazy" /></div>
         </article>
 
         <!-- 4 -->
@@ -2572,8 +2587,8 @@
         <article class="ed-proj">
           <div class="ed-proj-text">
             <div class="ed-item-head"><h3 data-i18n="p5.title">Etaria · RPG 2D de Plataformas</h3><a href="https://max-lara.itch.io/etaria" target="_blank" rel="noopener" aria-label="Ver en itch.io"><i class="bi bi-arrow-up-right ed-arrow"></i></a></div>
-            <p class="ed-small" data-i18n="p5.desc">De la idea a la expo pública en 3 meses. Lideré un equipo de 5 personas — 3 niveles completos, 3 bosses únicos con IA, corriendo estable en hardware sin GPU dedicada el día del evento.</p>
-            <p class="ed-metric" data-i18n="p5.metric">5 personas · 3 meses · Presentado en expo · Intel HD 3000</p>
+            <p class="ed-small" data-i18n="p5.desc">Lideré un equipo de 5 personas en el desarrollo completo del videojuego, de la fase 1 a la 7: idea, game design, preproducción, producción, testing, lanzamiento y post lanzamiento. 3 niveles, 3 jefes con IA y rendimiento estable en hardware sin GPU dedicada.</p>
+            <p class="ed-metric" data-i18n="p5.metric">Equipo de 5 · Ciclo completo (7 fases) · Lanzado en itch.io</p>
             <p class="ed-tags">Unity · C# · Pixel Art · 2D · PC</p>
             <p class="ed-cat" data-i18n="ed.cat.game">Videojuego</p>
           </div>
@@ -2643,7 +2658,7 @@
           </div>
           <div class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="ch3.title">Optimización de Rendimiento en Unity</h3><i class="bi bi-controller ed-arrow"></i></div>
-            <p class="ed-small" data-i18n="ch3.desc">Logré framerate estable en hardware sin GPU dedicada (Intel HD 3000), haciendo Etaria jugable para todos los equipos de la expo sin sacrificar efectos visuales.</p>
+            <p class="ed-small" data-i18n="ch3.desc">Logré framerate estable en hardware sin GPU dedicada (Intel HD 3000), haciendo Etaria jugable en equipos de gama baja sin sacrificar efectos visuales.</p>
           </div>
           <div class="ed-item">
             <div class="ed-item-head"><h3 data-i18n="ch4.title">Autenticación JWT con Roles</h3><i class="bi bi-shield-lock ed-arrow"></i></div>
@@ -3003,8 +3018,8 @@ const T = {
     'p4.desc':   'Eliminó las llamadas de seguimiento: GPS en background muestra la ubicación exacta de cada conductor en tiempo real. Push nativo, sin drenar batería y APK lista para instalar en cualquier Android.',
     'p4.metric': '0 llamadas de seguimiento · GPS background · APK v1.0',
     'p5.title':  'Etaria · RPG 2D de Plataformas',
-    'p5.desc':   'De la idea a la expo pública en 3 meses. Lideré un equipo de 5 personas — 3 niveles completos, 3 bosses únicos con IA, corriendo estable en hardware sin GPU dedicada el día del evento.',
-    'p5.metric': '5 personas · 3 meses · Presentado en expo · Intel HD 3000',
+    'p5.desc':   'Lideré un equipo de 5 personas en el desarrollo completo del videojuego, de la fase 1 a la 7: idea, game design, preproducción, producción, testing, lanzamiento y post lanzamiento. 3 niveles, 3 jefes con IA y rendimiento estable en hardware sin GPU dedicada.',
+    'p5.metric': 'Equipo de 5 · Ciclo completo (7 fases) · Lanzado en itch.io',
     'p8.title':  'StockLock · ERP de Inventario',
     'p8.desc':   'Sistema ERP completo para gestión de inventario de aluminio. Módulos de ventas, compras, producción, almacenes, cotizaciones con PDF, integración CFDI, alertas en tiempo real vía WebSockets y reportes avanzados.',
     'p8.metric': 'Multi-almacén · CFDI · WebSockets · Cotizaciones PDF',
@@ -3022,7 +3037,7 @@ const T = {
     'ch2.title': 'GPS en Segundo Plano (Android)',
     'ch2.desc':  'Resolví el tracking de ubicación en background con Capacitor 8, gestionando restricciones de batería y permisos de Android para el seguimiento continuo de entregas.',
     'ch3.title': 'Optimización de Rendimiento en Unity',
-    'ch3.desc':  'Logré framerate estable en hardware sin GPU dedicada (Intel HD 3000), haciendo Etaria jugable para todos los equipos de la expo sin sacrificar efectos visuales.',
+    'ch3.desc':  'Logré framerate estable en hardware sin GPU dedicada (Intel HD 3000), haciendo Etaria jugable en equipos de gama baja sin sacrificar efectos visuales.',
     'ch4.title': 'Autenticación JWT con Roles',
     'ch4.desc':  'Cerré cualquier acceso no autorizado desde el primer deploy: roles admin/colaborador con permisos granulares por departamento, protegiendo rutas y datos sensibles en producción.',
     /* Contact */
@@ -3281,8 +3296,8 @@ const T = {
     'p4.desc':   'Eliminated follow-up calls: background GPS shows the exact location of each driver in real time. Native push, no battery drain, and APK ready to install on any Android.',
     'p4.metric': '0 follow-up calls · Background GPS · APK v1.0',
     'p5.title':  'Etaria · 2D Platformer RPG',
-    'p5.desc':   'From idea to public expo in 3 months. Led a 5-person team — 3 complete levels, 3 unique AI bosses, running stable on hardware with no dedicated GPU on the day of the event.',
-    'p5.metric': '5 people · 3 months · Showcased at expo · Intel HD 3000',
+    'p5.desc':   'Led a 5-person team through the full game development cycle, from phase 1 to 7: concept, game design, pre-production, production, testing, launch and post-launch. 3 levels, 3 AI bosses and stable performance on hardware with no dedicated GPU.',
+    'p5.metric': '5-person team · Full cycle (7 phases) · Released on itch.io',
     'p8.title':  'StockLock · Inventory ERP',
     'p8.desc':   'Full ERP system for aluminum inventory management. Sales, purchasing, production, warehouses, PDF quotes, CFDI integration, real-time alerts via WebSockets and advanced reports.',
     'p8.metric': 'Multi-warehouse · CFDI · WebSockets · PDF Quotes',
@@ -3300,7 +3315,7 @@ const T = {
     'ch2.title': 'Background GPS (Android)',
     'ch2.desc':  'Solved background location tracking with Capacitor 8, managing Android battery restrictions and permissions for continuous delivery tracking.',
     'ch3.title': 'Unity Performance Optimization',
-    'ch3.desc':  'Achieved stable framerate on hardware with no dedicated GPU (Intel HD 3000), making Etaria fully playable on every machine at the expo without cutting visual effects.',
+    'ch3.desc':  'Achieved stable framerate on hardware with no dedicated GPU (Intel HD 3000), making Etaria playable on low-end machines without cutting visual effects.',
     'ch4.title': 'JWT Authentication with Roles',
     'ch4.desc':  'Locked down unauthorized access from the first deploy: admin/collaborator roles with granular per-department permissions, protecting routes and sensitive production data.',
     /* Contact */
