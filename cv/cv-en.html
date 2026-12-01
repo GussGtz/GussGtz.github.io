@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume · Gustavo Gutierrez Canul</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0; }
+  :root { --ink:#0B1324; --body:#2B3447; --muted:#5B6578; --brand:#315BF2; --rule:#DCE3F0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:#fff; }
+  body { font-family:"Inter", -apple-system, sans-serif; color:var(--body); font-size:9.3pt; line-height:1.38;
+         -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page { width:8.5in; min-height:11in; padding:0.45in 0.55in 0.35in; position:relative; }
+  .page::before { content:""; position:absolute; left:0; top:0; right:0; height:5px;
+                  background:linear-gradient(90deg,#315BF2 0%,#2448D6 60%,#0F766E 100%); }
+  a { color:inherit; text-decoration:none; }
+
+  header { display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+           padding-bottom:10px; border-bottom:1.5px solid var(--ink); }
+  h1 { font-size:23pt; white-space:nowrap; font-weight:800; color:var(--ink); letter-spacing:-0.02em; line-height:1; }
+  .role { margin-top:6px; font-size:11pt; font-weight:600; color:var(--brand); }
+  .contact { text-align:right; font-size:8.4pt; color:var(--muted); line-height:1.6; white-space:nowrap; }
+  .contact b { color:var(--ink); font-weight:600; }
+
+  .summary { margin-top:9px; font-size:9.6pt; color:var(--ink); }
+  .summary strong { font-weight:700; }
+
+  h2 { margin:11px 0 5px; font-size:8.6pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+       color:var(--brand); display:flex; align-items:center; gap:10px; }
+  h2::after { content:""; flex:1; height:1px; background:var(--rule); }
+
+  .job { margin-bottom:7px; break-inside:avoid; }
+  .job-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .job-title { font-size:10.2pt; font-weight:700; color:var(--ink); }
+  .job-title span { font-weight:500; color:var(--muted); }
+  .date { font-size:8.7pt; font-weight:600; color:var(--muted); white-space:nowrap; }
+  ul { margin-top:3px; padding-left:14px; }
+  li { margin:1.5px 0; }
+  li::marker { color:var(--brand); }
+  li b { color:var(--ink); font-weight:600; }
+  .stack { color:var(--muted); font-size:8.6pt; }
+
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:4px 22px; }
+  .kv { display:grid; grid-template-columns:70px 1fr; gap:2px 10px; }
+  .kv dt { font-weight:700; color:var(--ink); font-size:8.8pt; }
+  .kv dd { font-size:9pt; }
+  .line { font-size:9.2pt; }
+  .line b { color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Gustavo Gutierrez Canul</h1>
+      <div class="role">Full Stack Developer · B.Eng. in Software Development &amp; Management</div>
+    </div>
+    <div class="contact">
+      Cancún, Q. Roo, Mexico · Remote / Hybrid<br>
+      <b>gutierrezgustavocanul@gmail.com</b> · +52 998 349 0952<br>
+      <a href="https://www.linkedin.com/in/gustavogutierrezcanul/">linkedin.com/in/gustavogutierrezcanul</a><br>
+      <a href="https://gussgtz.github.io">gussgtz.github.io</a> · <a href="https://github.com/GussGtz">github.com/GussGtz</a>
+    </div>
+  </header>
+
+  <p class="summary">
+    Full Stack Developer who helps companies <strong>grow</strong> with custom digital solutions.
+    I design and deliver end-to-end <strong>ERPs, web platforms, apps and automations</strong> that are live in production for
+    industry, government and tourism, using <strong>React, Next.js, Vue, Node.js, NestJS, C# / .NET and PostgreSQL</strong>. I start from the business problem, not the technology.
+  </p>
+
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Full Stack Developer <span>— <a href="https://atomyko.com">Atomyko</a>, Cancún</span></div>
+      <div class="date">Sep 2026 – Present</div>
+    </div>
+    <ul>
+      <li>Build <b>custom software, ERPs, web and mobile apps and automations</b> for companies across different industries.</li>
+      <li>Take part in every project end to end: requirements, architecture, development, deployment and support.
+          <span class="stack">Vue 3 · React · Next.js · Node.js · NestJS · C# · .NET · PostgreSQL · TypeScript</span></li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Full Stack Developer <span>— Freelance, remote</span></div>
+      <div class="date">Jan – Aug 2026</div>
+    </div>
+    <ul>
+      <li>Independently built <b>web platforms, management systems and real-time applications</b> for companies and institutions.</li>
+      <li>Owned the full cycle: requirements, design, development, database and production deployment.
+          <span class="stack">NestJS · Vue 3 · Node.js · PostgreSQL · MySQL · Prisma · Docker · WebSockets</span></li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Full Stack Developer <span>— Glass Caribe S.A. de C.V., Cancún</span></div>
+      <div class="date">Sep 2024 – Dec 2025</div>
+    </div>
+    <ul>
+      <li>Centralized the company's operations in a single platform and <b>digitized 100% of the order flow</b>, eliminating spreadsheets and follow-up emails.</li>
+      <li>Built real-time KPI dashboards and an <b>Android app with background GPS</b> and push notifications that eliminated delivery follow-up calls.
+          <span class="stack">Vue 3 · React · C# · Capacitor · Node.js · PostgreSQL · WebSockets</span></li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="grid">
+    <dl class="kv">
+      <dt>Frontend</dt><dd>React, Next.js, Vue 3, TypeScript, HTML / CSS, Tailwind CSS</dd>
+      <dt>Backend</dt><dd>Node.js, NestJS, C# / .NET, REST APIs, WebSockets</dd>
+      <dt>Data</dt><dd>PostgreSQL, MySQL, SQL</dd>
+    </dl>
+    <dl class="kv">
+      <dt>Delivery</dt><dd>Docker, Git / GitHub, cloud deployment</dd>
+      <dt>Mobile</dt><dd>Capacitor (Android), PWA</dd>
+      <dt>Business</dt><dd>Requirements, scoping and project management</dd>
+    </dl>
+  </div>
+
+  <h2>Leadership</h2>
+  <ul>
+    <li><b>Project coordination at Atomyko:</b> I set priorities and deliveries with the team and the client, with clear communication and no micromanagement.</li>
+    <li><b>Soft skills:</b> leadership, effective communication, decision making, strategic thinking, problem solving, teamwork, adaptability, emotional intelligence and the ability to motivate others.</li>
+  </ul>
+
+  <h2>Education</h2>
+  <div class="grid">
+    <div class="line"><b>B.Eng. in Software Development &amp; Management</b><br>Universidad Tecnológica de Cancún · 2022 – 2026<br><b>Anthropic (Claude Academy):</b> Building with the Claude API (2026)</div>
+    <div class="line"><b>Cisco Networking Academy:</b> JavaScript Essentials 1 · NDG Linux Essentials (2023)<br><b>EF SET:</b> English Certificate, 52/100 (2026)<br><b>Languages:</b> Spanish (native) · English B1</div>
+  </div>
+
+</div>
+</body>
+</html>
