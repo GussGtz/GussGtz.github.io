@@ -3299,7 +3299,6 @@ function applyLang(lang) {
   currentLang = lang;
   localStorage.setItem('lang', lang);
   document.documentElement.lang = lang;
-  document.querySelectorAll('a[href*="cv-gustavo-gutierrez"]').forEach(a => a.setAttribute('href', lang === 'en' ? './assets/cv-gustavo-gutierrez-en.pdf' : './assets/cv-gustavo-gutierrez.pdf'));
 
   const dict = T[lang];
 
